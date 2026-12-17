@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="毎秒60文字のランダム文字列を生成し、シェイクスピア全集に含まれる断片をハイライトするアプリ">
+  <title>無限の猿とシェイクスピア</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🐒</text></svg>">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="page">
+    <header class="hero">
+      <p class="eyebrow">INFINITE MONKEY TYPEWRITER</p>
+      <h1>無限の猿と<br>シェイクスピア</h1>
+      <p class="lead">
+        毎秒<strong>60文字</strong>のランダム文字列を生成し続けます。
+        シェイクスピア全集の中にある断片が偶然生まれたら、その部分をハイライトします。
+      </p>
+      <p id="corpusStatus" class="status" role="status" aria-live="polite">シェイクスピア全集を読み込んでいます…</p>
+    </header>
+
+    <section class="controls" aria-label="操作">
+      <button id="pauseButton" type="button">一時停止</button>
+      <button id="resetButton" type="button" class="secondary">リセット</button>
+      <label>
+        ハイライトする最小文字数
+        <select id="minLength">
+          <option value="4">4文字以上</option>
+          <option value="5" selected>5文字以上</option>
+          <option value="6">6文字以上</option>
+          <option value="7">7文字以上</option>
+          <option value="8">8文字以上</option>
+        </select>
+      </label>
+      <label>
+        生成する文字
+        <select id="charset">
+          <option value="letters-space" selected>英字＋空白</option>
+          <option value="letters">英字のみ</option>
+        </select>
+      </label>
+    </section>
+
+    <section class="stats" aria-label="統計">
+      <div><span id="generatedCount">0</span><small>生成した文字</small></div>
+      <div><span id="elapsedTime">0:00</span><small>経過時間</small></div>
+      <div><span id="matchCount">0</span><small>発見した断片</small></div>
+      <div><span id="longestLength">0</span><small>最長一致（文字）</small></div>
+    </section>
+
+    <main class="layout">
+      <section class="panel stream-panel" aria-label="ランダム文字列">
+        <div class="panel-head">
+          <h2>タイプライター</h2>
+          <p>1行＝60文字＝1秒分　空白は「·」で表示</p>
+        </div>
+        <div id="stream" class="stream" aria-label="生成されたランダム文字列"></div>
+        <div class="legend" aria-label="ハイライトの凡例">
+          <span><i class="swatch level-1"></i>短い一致</span>
+          <span><i class="swatch level-2"></i>7文字以上</span>
+          <span><i class="swatch level-3"></i>9文字以上</span>
+        </div>
+      </section>
+
+      <aside class="side">
+        <section class="panel">
+          <h2>最長の発見</h2>
+          <p id="longestFragment" class="fragment">まだ見つかっていません</p>
+          <p id="longestContext" class="context">猿が打ち続けています…</p>
+        </section>
+
+        <section class="panel">
+          <h2>注目した断片</h2>
+          <ol id="foundList" class="found-list">
+            <li class="empty">7文字以上の断片が見つかると、ここに記録されます。</li>
+          </ol>
+        </section>
+
+        <section class="panel note">
+          <h2>仕組み</h2>
+          <p id="expectedRate">全集の読み込み後に、一致が起きるおおよその頻度を表示します。</p>
+          <p>
+            照合では大文字・小文字と句読点を区別せず、英字と空白に正規化した全集テキストを使います。
+            そのため、単語の途中から始まる断片や、単語をまたぐ断片も発見できます。
+          </p>
+          <p class="source">
+            原文：Project Gutenberg
+            <a href="https://www.gutenberg.org/ebooks/100" target="_blank" rel="noreferrer">The Complete Works of William Shakespeare</a>
+          </p>
+        </section>
+      </aside>
+    </main>
+
+    <footer>
+      <p>猿にハムレット全文を打たせるには、宇宙の寿命でも足りません。でも、短い断片なら今日見つかります。</p>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
